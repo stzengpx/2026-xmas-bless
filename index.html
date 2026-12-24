@@ -77,7 +77,7 @@ footer{color:#c2d8d4;text-align:center;font-size:13px;margin:16px auto}
 <b id="step"></b><h2 id="question"></h2>
 <textarea aria-labelledby="question" rows="4" placeholder="在這裡寫下你的心願…" autocomplete="off" spellcheck="false" autocorrect="off"></textarea>
 <button id="next"></button><button id="finish">先聊到這裡，領取祝福</button></div>
-<div id="end" hidden><article id="card"><b id="dedication" style="overflow-wrap:anywhere"></b><div aria-hidden="true" style="color:#f4d69d;margin-top:12px">✧　✦　✧</div><h2 id="blessing"></h2><p id="verse">取意自 <a id="reference" target="_blank" rel="noopener noreferrer" title="在新分頁用 Google AI 模式查詢經文"></a></p></article><p id="status"></p><button id="retry" hidden>重試送出統計</button><button id="reset">回到首頁</button></div>
+<div id="end" hidden><article id="card"><b id="dedication" style="overflow-wrap:anywhere"></b><div aria-hidden="true" style="color:#f4d69d;margin-top:12px">✧　✦　✧</div><h2 id="blessing"></h2><p id="verse">取意自 <a id="reference" target="_blank" rel="noopener noreferrer" title="在新分頁用 Google 搜尋經文"></a></p></article><p id="status"></p><button id="retry" hidden>重試送出統計</button><button id="reset">回到首頁</button></div>
 </section></main>
 <footer>✧　聖誕平安，願你帶著盼望走進新年　✧</footer>
 <script>
@@ -175,7 +175,7 @@ function answer(stop){
  $('#blessing').textContent=gift.text;
  const link=$('#reference');
  link.textContent=gift.reference;
- link.href='https://www.google.com/search?udm=50&q='+encodeURIComponent(gift.reference);
+ link.href='https://www.google.com/search?q='+encodeURIComponent(gift.reference);
  summary.blessed=1;send();
 }
 async function send(attempt=0){
