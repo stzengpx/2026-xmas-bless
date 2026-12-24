@@ -1,9 +1,16 @@
 const html = HTML_SOURCE;
+const deck = DECK_SOURCE;
 export default {
  async fetch(req,env){
   const url=new URL(req.url);
   const headers={'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"};
   if(url.pathname==='/'&&['GET','HEAD'].includes(req.method))return new Response(req.method==='GET'?html:null,{headers});
+  if(url.pathname==='/blessings.json' && ['GET','HEAD'].includes(req.method)){
+    return new Response(req.method==='GET'?deck:null,{headers:{
+      ...headers,'Content-Type':'application/json;charset=utf-8',
+      'Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'
+    }});
+  }
   const reply=status=>new Response(null,{status,headers});
   if(url.pathname!=='/count'||req.method!=='POST')return reply(404);
   if(req.headers.get('origin')!==url.origin||req.headers.get('content-type')!=='application/json')return reply(403);
