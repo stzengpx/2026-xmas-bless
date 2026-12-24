@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>冬夜心願室｜聖誕與新年</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#235454,#092a31 75%);min-height:100svh;color:#183e39;font:16px/1.7 system-ui,sans-serif;padding:clamp(14px,5vh,60px) 14px}
+main{max-width:540px;margin:auto;border-radius:24px;background:#fffaf0;overflow:hidden;box-shadow:0 24px 70px #00161d66}
+header{position:relative;background:#123841;color:#fff6da;text-align:center}
+svg{display:block;width:100%}
+h1{position:absolute;margin:0;top:13%;width:100%;font:600 clamp(26px,7vw,38px)/1.5 serif;letter-spacing:.16em;text-indent:.16em}
+small{display:block;font:12px/2 Georgia,serif;letter-spacing:.22em;color:#f6d398}
+section{padding:22px clamp(20px,6vw,40px) 30px}
+h2{margin:6px 0 12px;font:600 23px/1.5 serif}
+p{margin:8px 0 16px}
+label,b{display:block;font-size:14px;font-weight:600;color:#86602c}
+input,textarea,button{font:inherit;width:100%;border-radius:12px;padding:12px 14px}
+input,textarea{display:block;margin:6px 0 16px;border:1px solid #c3cfc5;background:#fffef9;color:inherit;resize:vertical}
+button{cursor:pointer;border:none;background:#145647;color:white;font-weight:600}
+button:hover{background:#0a4237}
+button+button{background:transparent;color:#24584d;margin-top:5px;font-weight:400}
+button+button:hover{background:#f3efdf}
+footer{color:#c2d8d4;text-align:center;font-size:13px;margin:16px auto}
+#status{color:#875229;font-size:14px}
+:focus-visible{outline:3px solid #c69a4c;outline-offset:2px}
+[hidden]{display:none}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 540 212" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#092b3b"/><stop offset="1" stop-color="#478484"/></linearGradient>
+<g id="fir"><path fill="#0a3536" d="M0 0l-18 41h8l-17 29h11l-20 32h72L16 70h11L10 41h8Z"/><path fill="#c6ddd9" d="M0 0l-13 30 11-7 11 6zM-10 41l-12 20 15-11 10 4zM-16 70l-13 21 18-13 9 4Z"/></g>
+<path id="star" fill="#ffe0a3" d="M0-12L2-2 9 0 2 2 0 12-2 2-9 0-2-2Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h540v212H0z"/>
+<g fill="#fff" id="snow"></g>
+<use href="#star" x="100" y="55"/><use href="#star" x="436" y="86"/>
+<path fill="#ffe7b3" d="M470 20a20 20 0 1 0 23 26 21 21 0 0 1-23-26"/>
+<path fill="#88b2b2" d="M0 115Q90 170 201 142T540 127V212H0"/>
+<path fill="#d4e8e5" d="M0 145Q140 134 270 169T540 129V212H0"/>
+<use href="#fir" transform="translate(92 90) scale(.8)"/><use href="#fir" transform="translate(40 52) scale(1.3)"/>
+<use href="#fir" transform="translate(478 91) scale(.85)"/><use href="#fir" transform="translate(524 58) scale(1.3)"/>
+<path fill="#874734" d="M212 180v-38l39-31 38 31h40v38Z"/>
+<path fill="#4b3532" d="M289 142h40v39h-40zM238 181v-33h22v33zM295 111V96h13v29"/>
+<path fill="#b75340" d="M250 111h57l34 34h-52Z"/>
+<path stroke="#fffaf0" stroke-width="8" stroke-linecap="round" fill="none" d="M204 146l46-37 41 36h48l-32-36h-57"/>
+<path fill="#ffda86" d="M244 153h10v12h-10zm24-2h14v14h-14zm34 0h15v14h-15z"/>
+<path fill="#fffaf0" d="M0 177Q108 200 226 179T540 181V212H0"/>
+</svg>
+<h1><small>2026　✦　2027</small>冬夜心願室</h1>
+</header>
+<section aria-live="polite">
+<div id="welcome">
+<h2>今年聖誕，留一點時間給自己</h2>
+<p>聊聊聖誕和新年的願望。先從兩個問題開始，想多聊也可以，最後送你一句聖經祝福。</p>
+<p>願你安心向神說，讓願望只說給祂聽。</p>
+<p style="font-size:14px">願望不會上傳，換題就會清空。結束時只送出稱呼、回合數和防止重複計算的隨機編號。請別把心願寫在稱呼欄。<a style="color:#145647" href="https://github.com/stzengpx/2026-xmas-bless" target="_blank" rel="noopener noreferrer">檢視原始碼與驗證方式 ↗</a></p>
+<label for="who">怎麼稱呼你？</label>
+<input id="who" placeholder="姓名或同事認得的暱稱" maxlength="24" autocomplete="off">
+<button id="start">開始聊聊　→</button></div>
+<div id="chat" hidden>
+<b id="step"></b><h2 id="question"></h2>
+<textarea aria-labelledby="question" rows="4" placeholder="在這裡寫下你的心願…" autocomplete="off" spellcheck="false" autocorrect="off"></textarea>
+<button id="next"></button><button id="finish">先聊到這裡，領取祝福</button></div>
+<div id="end" hidden><b>給你的祝福</b><h2 id="blessing"></h2><p id="verse"></p><p id="status"></p><button id="retry" hidden>重試送出統計</button><button id="reset">回到首頁</button></div>
+</section></main>
+<footer>✧　聖誕平安，願你帶著盼望走進新年　✧</footer>
+<script>
+const $=s=>document.querySelector(s);
+for(let i=1;i<=66;i++){
+ const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ dot.setAttribute('cx',i*157%540);dot.setAttribute('cy',i*i*13%151);
+ dot.setAttribute('r',i%3*.45+.45);dot.setAttribute('opacity','.65');$('#snow').append(dot);
+}
+const prompts=['這個聖誕節，你最希望有什麼事發生？','迎接 2027 年，你想許下什麼新年願望？','如果願望實現了，你的一天會有什麼不同？','你最想和誰分享那一刻？','往這個願望走，哪一小步是你現在就能做的？','想送一句什麼話給明年此時的自己？'];
+const gifts=[
+ [/累|休息|疲|壓力|睡|忙/,'願耶穌卸下你的重擔，讓你的心找到安息。','馬太福音 11:28'],
+ [/家|父|母|爸|媽|孩子|朋友|陪伴/,'願主的愛住在你們中間，使你們彼此相愛。','約翰一書 4:12'],
+ [/工作|學|方向|轉職|計畫/,'願你每一步都信靠主，祂必指引你的路。','箴言 3:5–6'],
+ [/平安|健康|病|害怕|擔心/,'願神所賜出人意外的平安，守護你的心懷意念。','腓立比書 4:7'],
+ [/.*/,'願賜盼望的神使你滿有喜樂與平安，新的一年大有盼望。','羅馬書 15:13']];
+const box=$('textarea'),who=$('#who');
+let rounds=0,gift=gifts.at(-1),summary;
+function ask(){
+ $('#step').textContent='第 '+(rounds+1)+' 題 ・ 已回答 '+rounds+' 回合';
+ $('#question').textContent=prompts[rounds];
+ $('#next').textContent=rounds===5?'回答並領取祝福':rounds===0?'回答，聊聊新年 →':'回答，再聊一題 →';
+ $('#finish').hidden=rounds===5;box.focus();
+}
+$('#start').onclick=()=>{
+ if(!/^[\p{L}\p{M}\p{N} .·_-]{1,24}$/u.test(who.value.trim())){who.setCustomValidity('請填入簡短的姓名或暱稱，限中英文、數字、空格或 . · _ -');who.reportValidity();return}
+ summary={id:crypto.randomUUID(),who:who.value.trim(),rounds:0};
+ who.value='';$('#welcome').hidden=true;$('#chat').hidden=false;ask();
+};
+who.oninput=()=>who.setCustomValidity('');
+who.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#start').click()};
+box.oninput=()=>box.setCustomValidity('');
+function answer(stop){
+ if(box.value.trim()){
+  const match=gifts.find(g=>g[0].test(box.value));
+  if(match!==gifts.at(-1))gift=match;
+  rounds++;
+ }else if(!stop||!rounds){box.setCustomValidity('寫下一點心願再繼續吧。');box.reportValidity();return}
+ box.value='';
+ if(!stop&&rounds<6)return ask();
+ $('#chat').hidden=true;$('#end').hidden=false;
+ $('#blessing').textContent=gift[1];$('#verse').textContent='取意自 '+gift[2];
+ summary.rounds=rounds;send();
+}
+async function send(){
+ $('#retry').hidden=true;$('#status').textContent='正在送出統計…';
+ try{
+ const r=await fetch('/count',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(summary),signal:AbortSignal.timeout(10000),keepalive:true});
+ if(r.status!==204)throw Error();
+ $('#status').textContent='已送出稱呼與 '+rounds+' 回合的統計。';summary=null;
+ }catch{$('#status').textContent='無法確認統計是否送達，重試不會重複計算。';$('#retry').hidden=false}
+}
+$('#retry').onclick=send;$('#next').onclick=()=>answer(false);$('#finish').onclick=()=>answer(true);
+$('#reset').onclick=()=>location.reload();
+addEventListener('pagehide',()=>{box.value='';who.value='';summary=null});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script></html>
