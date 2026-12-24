@@ -10,24 +10,19 @@ export default {
   if(!(Number(req.headers.get('content-length'))>0&&Number(req.headers.get('content-length'))<=512))return reply(413);
   const data=await req.json().catch(()=>null);
   if(!data || typeof data!=='object' || Array.isArray(data))return reply(400);
-  const {id,who,rounds}=data;
-  // Older tabs only send their three fields after displaying a blessing.
-  const legacy=!Object.hasOwn(data,'blessed');
-  const blessed=legacy?true:data.blessed;
-  if(Object.keys(data).length!==(legacy?3:4) ||
-    typeof id!=='string'||!/^([\da-f]{8})-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(id)||
-    typeof who!=='string'||who!==who.trim()||!/^[\p{L}\p{M}\p{N} .·_-]{1,24}$/u.test(who)||
-    typeof blessed!=='boolean'||!Number.isInteger(rounds)||rounds<0||rounds>6||
-    (blessed && rounds===0))return reply(400);
-  // A retry or delayed request must never undo progress.
+  const {id,rounds,blessed}=data;
+  // Reject legacy requests containing a name and any extra fields.
+  if(Object.keys(data).length!==3 ||
+     !Number.isSafeInteger(id) || id<1 ||
+     !Number.isInteger(rounds) || rounds<1 || rounds>7 ||
+     (blessed!==0 && blessed!==1) || blessed>=rounds)return reply(400);
   await env.DB.prepare(`
-    INSERT INTO visits(id,who,rounds,blessed) VALUES(?,?,?,?)
+    INSERT INTO counts(id,rounds,blessed) VALUES(?,?,?)
     ON CONFLICT(id) DO UPDATE SET
-      who=excluded.who,
       rounds=excluded.rounds,
-      blessed=MAX(visits.blessed,excluded.blessed)
-    WHERE excluded.rounds>=visits.rounds AND visits.blessed=0
-  `).bind(id,who,rounds,Number(blessed)).run();
+      blessed=excluded.blessed
+    WHERE excluded.rounds>=counts.rounds AND counts.blessed=0
+  `).bind(id,rounds,blessed).run();
   return reply(204);
  }
 };
