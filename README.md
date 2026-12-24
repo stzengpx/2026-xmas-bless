@@ -1,6 +1,6 @@
 # 塔圖暖冬心願室
 
-[打開問卷](https://winter-wishes-2026.tagtoo-patrick.workers.dev/)
+[塔圖暖冬心願室](https://winter-wishes-2026.tagtoo-patrick.workers.dev/) · [百福暖冬心願室](https://winter-wishes-2026-baifu.tagtoo-patrick.workers.dev/)
 
 願你安心向神說，讓願望只說給祂聽。
 
