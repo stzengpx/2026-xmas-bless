@@ -53,7 +53,7 @@ footer{color:#c2d8d4;text-align:center;font-size:13px;margin:16px auto}
 <h2>今年聖誕，留一點時間給自己</h2>
 <p>聊聊聖誕和新年的願望。先從兩個問題開始，想多聊也可以，最後送你一句聖經祝福。</p>
 <p>願你安心向神說，讓願望只說給祂聽。</p>
-<p style="font-size:14px">願望不會上傳，換題就會清空。結束時只送出稱呼、回合數和防止重複計算的隨機編號。<a style="color:#145647" href="https://github.com/stzengpx/2026-xmas-bless" target="_blank" rel="noopener noreferrer">可以檢視公開原始碼，確認沒有記錄隱私</a></p>
+<p style="font-size:14px">願望不會上傳，換題就會清空。填好稱呼並離開欄位或開始聊天時，就會記錄稱呼與隨機編號。每次回答會更新回合數，也會記錄是否領取祝福。<a style="color:#145647" href="https://github.com/stzengpx/2026-xmas-bless" target="_blank" rel="noopener noreferrer">可以檢視公開原始碼，確認沒有記錄隱私</a></p>
 <label for="who">怎麼稱呼你？</label>
 <input id="who" placeholder="姓名或暱稱" maxlength="24" autocomplete="off">
 <button id="start">開始聊聊　→</button></div>
@@ -80,6 +80,14 @@ const gifts=[
  [/.*/,'願賜盼望的神使你滿有喜樂與平安，新的一年大有盼望。','羅馬書 15:13']];
 const box=$('textarea'),who=$('#who');
 let rounds=0,gift=gifts.at(-1),summary;
+const validName=/^[\p{L}\p{M}\p{N} .·_-]{1,24}$/u;
+function recordName(){
+ const name=who.value.trim();
+ if(!validName.test(name)||summary?.who===name)return;
+ summary={id:summary?.id??crypto.randomUUID(),who:name,rounds:0,blessed:false};
+ send();
+}
+who.addEventListener('change',recordName);
 function ask(){
  $('#step').textContent='第 '+(rounds+1)+' 題 ・ 已回答 '+rounds+' 回合';
  $('#question').textContent=prompts[rounds];
@@ -87,8 +95,8 @@ function ask(){
  $('#finish').hidden=rounds===5;box.focus();
 }
 $('#start').onclick=()=>{
- if(!/^[\p{L}\p{M}\p{N} .·_-]{1,24}$/u.test(who.value.trim())){who.setCustomValidity('請填入簡短的姓名或暱稱，限中英文、數字、空格或 . · _ -');who.reportValidity();return}
- summary={id:crypto.randomUUID(),who:who.value.trim(),rounds:0};
+ if(!validName.test(who.value.trim())){who.setCustomValidity('請填入簡短的姓名或暱稱，限中英文、數字、空格或 . · _ -');who.reportValidity();return}
+ recordName();
  who.value='';$('#welcome').hidden=true;$('#chat').hidden=false;ask();
 };
 who.oninput=()=>who.setCustomValidity('');
@@ -101,21 +109,30 @@ function answer(stop){
   rounds++;
  }else if(!stop||!rounds){box.setCustomValidity('寫下一點心願再繼續吧。');box.reportValidity();return}
  box.value='';
- if(!stop&&rounds<6)return ask();
+ summary.rounds=rounds;
+ if(!stop&&rounds<6){send();return ask()}
  $('#chat').hidden=true;$('#end').hidden=false;
  $('#blessing').textContent=gift[1];$('#verse').textContent='取意自 '+gift[2];
- summary.rounds=rounds;send();
+ summary.blessed=true;send();
 }
-async function send(){
- $('#retry').hidden=true;$('#status').textContent='正在送出統計…';
+async function send(attempt=0){
+ const body=JSON.stringify(summary);
+ const current=()=>summary && JSON.stringify(summary)===body;
+ const final=summary.blessed;
+ if(final){
+ $('#retry').hidden=true;$('#status').textContent='正在更新統計…';}
  try{
- const r=await fetch('/count',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(summary),signal:AbortSignal.timeout(10000),keepalive:true});
+ const r=await fetch('/count',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true});
  if(r.status!==204)throw Error();
- $('#status').textContent='已送出稱呼與 '+rounds+' 回合的統計。';summary=null;
- }catch{$('#status').textContent='無法確認統計是否送達，重試不會重複計算。';$('#retry').hidden=false}
+ if(final&&current())$('#status').textContent='已記錄 '+rounds+' 回合，已領取祝福。';
+ }catch{
+  if(!current())return;
+  if(attempt===0){setTimeout(()=>{if(current())send(1)},1000);return}
+  if(final){$('#status').textContent='無法確認統計是否送達，重試不會重複計算。';$('#retry').hidden=false}
+ }
 }
-$('#retry').onclick=send;$('#next').onclick=()=>answer(false);$('#finish').onclick=()=>answer(true);
+$('#retry').onclick=()=>send();$('#next').onclick=()=>answer(false);$('#finish').onclick=()=>answer(true);
 $('#reset').onclick=()=>location.reload();
-addEventListener('pagehide',()=>{box.value='';who.value='';summary=null});
+addEventListener('pagehide',()=>{recordName();box.value='';who.value='';summary=null});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script></html>
