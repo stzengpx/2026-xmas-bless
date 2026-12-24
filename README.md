@@ -1,11 +1,5 @@
 # 塔圖暖冬心願室
 
-## 網站部署
-
-塔圖站與百福站都部署在 [Cloudflare Workers](https://workers.cloudflare.com/)，各自使用獨立的 Cloudflare D1 資料庫儲存問卷統計。
-
-[塔圖暖冬心願室](https://winter-wishes-2026.tagtoo-patrick.workers.dev/) · [百福暖冬心願室](https://winter-wishes-2026-baifu.tagtoo-patrick.workers.dev/)
-
 願你安心向神說，讓願望只說給祂聽。
 
 ## Blessing Cards 經文卡池
@@ -56,3 +50,9 @@ D1 第一次收到每筆到訪的統計時，會自動記錄 Unix 時間戳記�
 
 - `report` 依回答題數與建立時間（UTC+8，精確到秒）分組，舊資料沒有時間時顯示「未知」。
 - `report_summary` 依回答題數彙總所有到訪，保留原本的四欄格式。
+
+## 網站部署
+
+塔圖站與百福站都部署在 [Cloudflare Workers](https://workers.cloudflare.com/)，各自使用獨立的 Cloudflare D1 資料庫儲存問卷統計。
+
+[塔圖暖冬心願室](https://winter-wishes-2026.tagtoo-patrick.workers.dev/) · [百福暖冬心願室](https://winter-wishes-2026-baifu.tagtoo-patrick.workers.dev/)
