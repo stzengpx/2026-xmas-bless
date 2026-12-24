@@ -5,7 +5,10 @@
 body{margin:0;background:radial-gradient(ellipse at top,#235454,#092a31 75%);min-height:100svh;color:#183e39;font:16px/1.7 system-ui,sans-serif;padding:clamp(14px,5vh,60px) 14px}
 main{max-width:540px;margin:auto;border-radius:24px;background:#fffaf0;overflow:hidden;box-shadow:0 24px 70px #00161d66}
 header{position:relative;background:#123841;color:#fff6da;text-align:center}
-svg{display:block;width:100%}
+header svg{display:block;width:100%}
+.source{display:flex;align-items:center;gap:6px;margin-top:10px;width:fit-content;color:#145647;font-style:italic}
+.source span{text-decoration:underline;text-underline-offset:3px}
+.source svg{flex:none;fill:currentColor}
 h1{position:absolute;margin:0;top:13%;width:100%;font:600 clamp(26px,7vw,38px)/1.5 serif;letter-spacing:.16em;text-indent:.16em}
 small{display:block;font:12px/2 Georgia,serif;letter-spacing:.22em;color:#f6d398}
 section{padding:22px clamp(20px,6vw,40px) 30px}
@@ -53,7 +56,9 @@ footer{color:#c2d8d4;text-align:center;font-size:13px;margin:16px auto}
 <h2>今年聖誕，留一點時間給自己</h2>
 <p>聊聊聖誕和新年的願望。先從兩個問題開始，想多聊也可以，最後送你一句聖經祝福。</p>
 <p>願你安心向神說，讓願望只說給祂聽。</p>
-<p style="font-size:14px">願望不會上傳，換題就會清空。填好稱呼並離開欄位或開始聊天時，就會記錄稱呼與隨機編號。每次回答會更新回合數，也會記錄是否領取祝福。<a style="color:#145647" href="https://github.com/stzengpx/2026-xmas-bless" target="_blank" rel="noopener noreferrer">可以檢視公開原始碼，確認沒有記錄隱私</a></p>
+<p style="font-size:14px">願望不會上傳，換題就會清空。每次回答會更新回合數。系統會記錄稱呼、隨機編號和是否領取祝福，用來統計到訪與回答次數，不會記錄願望內容。<a class="source" href="https://github.com/stzengpx/2026-xmas-bless" target="_blank" rel="noopener noreferrer">
+<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+<span>可以檢視公開原始碼，確認沒有記錄隱私</span><b aria-hidden="true" style="color:inherit">↗</b></a></p>
 <label for="who">怎麼稱呼你？</label>
 <input id="who" placeholder="姓名或暱稱" maxlength="24" autocomplete="off">
 <button id="start">開始聊聊　→</button></div>
