@@ -9,12 +9,25 @@ export default {
   if(req.headers.get('origin')!==url.origin||req.headers.get('content-type')!=='application/json')return reply(403);
   if(!(Number(req.headers.get('content-length'))>0&&Number(req.headers.get('content-length'))<=512))return reply(413);
   const data=await req.json().catch(()=>null);
-  if(!data||Object.keys(data).length!==3)return reply(400);
+  if(!data || typeof data!=='object' || Array.isArray(data))return reply(400);
   const {id,who,rounds}=data;
-  if(typeof id!=='string'||!/^\w{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(id)||
+  // Older tabs only send their three fields after displaying a blessing.
+  const legacy=!Object.hasOwn(data,'blessed');
+  const blessed=legacy?true:data.blessed;
+  if(Object.keys(data).length!==(legacy?3:4) ||
+    typeof id!=='string'||!/^([\da-f]{8})-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(id)||
     typeof who!=='string'||who!==who.trim()||!/^[\p{L}\p{M}\p{N} .·_-]{1,24}$/u.test(who)||
-    !Number.isInteger(rounds)||rounds<1||rounds>6)return reply(400);
-  await env.DB.prepare('INSERT INTO visits(id,who,rounds) VALUES(?,?,?) ON CONFLICT(id) DO NOTHING').bind(id,who,rounds).run();
+    typeof blessed!=='boolean'||!Number.isInteger(rounds)||rounds<0||rounds>6||
+    (blessed && rounds===0))return reply(400);
+  // A retry or delayed request must never undo progress.
+  await env.DB.prepare(`
+    INSERT INTO visits(id,who,rounds,blessed) VALUES(?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET
+      who=excluded.who,
+      rounds=excluded.rounds,
+      blessed=MAX(visits.blessed,excluded.blessed)
+    WHERE excluded.rounds>=visits.rounds AND visits.blessed=0
+  `).bind(id,who,rounds,Number(blessed)).run();
   return reply(204);
  }
 };
