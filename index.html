@@ -25,6 +25,15 @@ footer{color:#c2d8d4;text-align:center;font-size:13px;margin:16px auto}
 #status{color:#875229;font-size:14px}
 :focus-visible{outline:3px solid #c69a4c;outline-offset:2px}
 [hidden]{display:none}
+#card{background:radial-gradient(ellipse at top,#205850,#10333c);color:#fff9e8;border-radius:16px;padding:28px 22px;text-align:center;outline:1px solid #dfc28c8c;outline-offset:-8px}
+#dedication,#verse{color:#f6dbac}
+#blessing{margin:18px 0;text-wrap:balance;line-height:1.7}
+#verse{margin:0;font-size:14px}
+#status{text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ #end:not([hidden]) #card{animation:reveal .65s ease-out}
+ @keyframes reveal{from{transform:perspective(850px) rotateY(86deg);opacity:0}to{transform:perspective(850px) rotateY(0);opacity:1}}
+}
 </style>
 <main>
 <header>
@@ -54,7 +63,7 @@ footer{color:#c2d8d4;text-align:center;font-size:13px;margin:16px auto}
 <section aria-live="polite">
 <div id="welcome">
 <h2>今年聖誕，留一點時間給自己</h2>
-<p>聊聊聖誕和新年的願望。先從兩個問題開始，想多聊也可以，最後送你一句聖經祝福。</p>
+<p>聊聊聖誕和新年的願望。先從兩個問題開始，想多聊也可以，最後為你抽一張經文祝福卡。</p>
 <p>願你安心向神說，讓願望只說給祂聽。</p>
 <p style="font-size:14px">願望不會上傳，換題就會清空。每次回答會更新回合數。系統只會有到訪數字，不會記錄名字和願望等文字。<a class="source" href="https://github.com/stzengpx/2026-xmas-bless" target="_blank" rel="noopener noreferrer">
 <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -66,7 +75,7 @@ footer{color:#c2d8d4;text-align:center;font-size:13px;margin:16px auto}
 <b id="step"></b><h2 id="question"></h2>
 <textarea aria-labelledby="question" rows="4" placeholder="在這裡寫下你的心願…" autocomplete="off" spellcheck="false" autocorrect="off"></textarea>
 <button id="next"></button><button id="finish">先聊到這裡，領取祝福</button></div>
-<div id="end" hidden><b id="dedication" style="overflow-wrap:anywhere"></b><h2 id="blessing"></h2><p id="verse"></p><p id="status"></p><button id="retry" hidden>重試送出統計</button><button id="reset">回到首頁</button></div>
+<div id="end" hidden><article id="card"><b id="dedication" style="overflow-wrap:anywhere"></b><div aria-hidden="true" style="color:#f4d69d;margin-top:12px">✧　✦　✧</div><h2 id="blessing"></h2><p id="verse"></p></article><p id="status"></p><button id="retry" hidden>重試送出統計</button><button id="reset">回到首頁</button></div>
 </section></main>
 <footer>✧　聖誕平安，願你帶著盼望走進新年　✧</footer>
 <script>
@@ -77,14 +86,54 @@ for(let i=1;i<=66;i++){
  dot.setAttribute('r',i%3*.45+.45);dot.setAttribute('opacity','.65');$('#snow').append(dot);
 }
 const prompts=['這個聖誕節，你最希望有什麼事發生？','迎接 2027 年，你想許下什麼新年願望？','如果願望實現了，你的一天會有什麼不同？','你最想和誰分享那一刻？','往這個願望走，哪一小步是你現在就能做的？','想送一句什麼話給明年此時的自己？'];
-const gifts=[
- [/累|休息|疲|壓力|睡|忙/,'願耶穌卸下你的重擔，讓你的心找到安息。','馬太福音 11:28'],
- [/家|父|母|爸|媽|孩子|朋友|陪伴/,'願主的愛住在你們中間，使你們彼此相愛。','約翰一書 4:12'],
- [/工作|學|方向|轉職|計畫/,'願你每一步都信靠主，祂必指引你的路。','箴言 3:5–6'],
- [/平安|健康|病|害怕|擔心/,'願神所賜出人意外的平安，守護你的心懷意念。','腓立比書 4:7'],
- [/.*/,'願賜盼望的神使你滿有喜樂與平安，新的一年大有盼望。','羅馬書 15:13']];
+// Load the whole deck before answering. No topic or wish goes to the server.
+const fallback=[{theme:'盼望',keywords:[],cards:[
+ {reference:'羅馬書 15:13',text:'願賜盼望的神使你滿有喜樂與平安，新的一年大有盼望。'},
+ {reference:'民數記 6:24',text:'願主賜福給你，保護你走過新一年的每一天。'},
+ {reference:'詩篇 29:11',text:'願主給你今天所需的力量，也賜你平安。'}
+]}];
+let deck=fallback;
+const scores=new Map();
+async function loadDeck(){
+ const start=$('#start');
+ start.disabled=true;
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),5000);
+ try{
+  const response=await fetch('./blessings.json',{signal:controller.signal});
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(data.length===10 && data.every(g=>g.cards?.length===30 && Array.isArray(g.keywords)))deck=data;
+ }catch{
+  // The three embedded cards also work if the deck cannot be fetched.
+ }finally{
+  clearTimeout(timer);
+  start.disabled=false;
+ }
+}
+loadDeck();
+const generic=new Set(['希望','心願','願望','期待','新年','聖誕','2027','新的','未來','迎接']);
+function scoreAnswer(value,index){
+ const input=value.normalize('NFKC').toLowerCase();
+ for(const group of deck){
+  const hits=group.keywords.filter(word=>input.includes(word));
+  if(!hits.length)continue;
+  const strength=hits.some(word=>!generic.has(word))?1:0.05;
+  const weight=index<2?5:1;
+  scores.set(group,(scores.get(group)||0)+weight*strength);
+ }
+}
+function pick(list){
+ return list[Math.floor(Math.random()*list.length)];
+}
+function drawCard(){
+ const best=Math.max(0,...scores.values());
+ const tied=deck.filter(g=>scores.get(g)===best);
+ const choices=best>0?tied:deck.filter(g=>['平安','盼望','新年與更新'].includes(g.theme));
+ return pick(pick(choices).cards);
+}
 const box=$('textarea'),who=$('#who');
-let rounds=0,gift=gifts.at(-1),summary;
+let rounds=0,summary;
 const validName=/^[\p{L}\p{M}\p{N} .·_-]{1,24}$/u;
 function countFirstAnswer(){
  if(summary || !validName.test(who.value.trim()))return;
@@ -112,15 +161,16 @@ who.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#start').click()};
 box.oninput=()=>box.setCustomValidity('');
 function answer(stop){
  if(box.value.trim()){
-  const match=gifts.find(g=>g[0].test(box.value));
-  if(match!==gifts.at(-1))gift=match;
+  scoreAnswer(box.value,rounds);
   rounds++;
  }else if(!stop||!rounds){box.setCustomValidity('寫下一點心願再繼續吧。');box.reportValidity();return}
  box.value='';
  summary.rounds=rounds+1;
  if(!stop&&rounds<6){send();return ask()}
  $('#chat').hidden=true;$('#end').hidden=false;
- $('#blessing').textContent=gift[1];$('#verse').textContent='取意自 '+gift[2];
+ const gift=drawCard();
+ scores.clear();
+ $('#blessing').textContent=gift.text;$('#verse').textContent='取意自 '+gift.reference;
  summary.blessed=1;send();
 }
 async function send(attempt=0){
