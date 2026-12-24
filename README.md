@@ -1,5 +1,9 @@
 # 塔圖暖冬心願室
 
+## 網站部署
+
+塔圖站與百福站都部署在 [Cloudflare Workers](https://workers.cloudflare.com/)，各自使用獨立的 Cloudflare D1 資料庫儲存問卷統計。
+
 [塔圖暖冬心願室](https://winter-wishes-2026.tagtoo-patrick.workers.dev/) · [百福暖冬心願室](https://winter-wishes-2026-baifu.tagtoo-patrick.workers.dev/)
 
 願你安心向神說，讓願望只說給祂聽。
